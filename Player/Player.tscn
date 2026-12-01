@@ -27,6 +27,9 @@ speedReload = 0.1
 energyPerHit = 0.5
 metadata/_custom_type_script = "uid://bykif5peqeubt"
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_v0k0e"]
+radius = 3.42053
+
 [sub_resource type="Resource" id="Resource_v0k0e"]
 resource_local_to_scene = true
 script = ExtResource("7_le41p")
@@ -46,9 +49,6 @@ currentEnergy = 2.0
 energyRegen = 0.5
 metadata/_custom_type_script = "uid://cqbsyfsqhulfn"
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_v0k0e"]
-radius = 3.42053
-
 [node name="Player" type="CharacterBody2D" groups=["Players"]]
 collision_layer = 2
 collision_mask = 147
@@ -57,19 +57,8 @@ script = ExtResource("1_caob2")
 [node name="Movementbox" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_qathd")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("4_le41p")
-
 [node name="Weapon" parent="." instance=ExtResource("5_q3f8m")]
 info = SubResource("Resource_5wa8t")
-
-[node name="Health" parent="." instance=ExtResource("6_i4si5")]
-offset_left = -9.0
-offset_top = -12.6
-offset_right = 84.0
-offset_bottom = 6.4
-scale = Vector2(0.2, 0.2)
-info = SubResource("Resource_v0k0e")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
@@ -152,22 +141,37 @@ offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Commander" parent="." node_paths=PackedStringArray("body", "cardHud") instance=ExtResource("7_owyu7")]
-position = Vector2(-13.8, -9)
-scale = Vector2(0.14, 0.14)
-commanderInfo = SubResource("Resource_p7tob")
-body = NodePath("..")
-cardHud = NodePath("../HUD/CardContainer")
-
 [node name="Hurtbox2D" type="Area2D" parent="." node_paths=PackedStringArray("health")]
 collision_layer = 4
 collision_mask = 720
 script = ExtResource("9_j23h2")
-health = NodePath("../Health")
+health = NodePath("../Visuals/Health")
 metadata/_custom_type_script = "uid://7jjqca4eb0e4"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox2D"]
 shape = SubResource("CircleShape2D_v0k0e")
 
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals"]
+texture = ExtResource("4_le41p")
+
+[node name="Health" parent="Visuals" instance=ExtResource("6_i4si5")]
+offset_left = -9.0
+offset_top = -12.6
+offset_right = 84.0
+offset_bottom = 6.4
+scale = Vector2(0.2, 0.2)
+info = SubResource("Resource_v0k0e")
+
+[node name="Commander" parent="Visuals" node_paths=PackedStringArray("body", "cardHud") instance=ExtResource("7_owyu7")]
+unique_name_in_owner = true
+position = Vector2(-13.8, -9)
+scale = Vector2(0.14, 0.14)
+commanderInfo = SubResource("Resource_p7tob")
+body = NodePath("../..")
+cardHud = NodePath("../../HUD/CardContainer")
+
 [editable path="HUD/CardContainer"]
 [editable path="HUD/CardContainer/PanelHud/MarginContainer/HBoxContainer/Hand"]
+[editable path="Visuals/Commander"]

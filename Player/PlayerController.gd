@@ -3,8 +3,9 @@ extends MovementBody2D
 
 const CardEnum = preload("res://Cards/CardEnum.gd")
 
-@onready var commander : Commander = $Commander
+@onready var commander : Commander = %Commander
 @onready var weapon : Weapon = $Weapon
+@onready var sprite : Sprite2D = $Sprite2D
 
 var horizontalDirection : float
 var verticalDirection : float
@@ -41,6 +42,7 @@ var StartingDeck : Dictionary[int, int] = {
 
 func _ready() -> void:
 	bindindHotkeyFromPlayer()
+	#sprite.
 	if commander != null:
 		if weapon != null:
 			commander.getDirAttack = getDirAttack
