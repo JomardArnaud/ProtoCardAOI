@@ -20,8 +20,13 @@ func _physics_process(delta: float) -> void:
 	updateDir()
 	updateEnergy(delta)
 	set_velocity(energy)
+	var prev_pos := global_position
 	move_and_slide()
-
+	if dir == Vector2.ZERO and energy.length() < 1.0:
+		global_position = prev_pos
+		set_velocity(Vector2.ZERO)
+		setEnergy(Vector2.ZERO)
+	
 func updateDir() -> void:
 	pass
 

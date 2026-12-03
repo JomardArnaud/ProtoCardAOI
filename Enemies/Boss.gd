@@ -18,6 +18,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	setPlayerInfo()
 
+#func updateDir() -> void:
+	#setDir(Vector2(0, -0.01))
+
 func onHit(_damage : float, _source: Node2D):
 	mainSprite.modulate = Color(3, 3, 3)
 	create_tween().tween_property(mainSprite, "modulate", Color.WHITE, 0.1)

@@ -34,11 +34,11 @@ var NormalSlotHotkey = {
 	"CastSlot6": InputManager.createKeyEvent(KEY_5)
 }
 var StartingDeck : Dictionary[int, int] = {
-	CardCollection.getCardIdByName("Ida's Wind") : 3,
-	CardCollection.getCardIdByName("Wind Rises") : 1,
+	CardCollection.getCardIdByName("Ida's Wind") : 9,
+	CardCollection.getCardIdByName("Wind Rises") : 0,
 	CardCollection.getCardIdByName("Blank Attack") : 3,
-	CardCollection.getCardIdByName("Blank Defense") : 3,
-	CardCollection.getCardIdByName("Blank Gear") : 3
+	CardCollection.getCardIdByName("Blank Defense") : 0,
+	CardCollection.getCardIdByName("Blank Gear") : 0
 }
 
 func _ready() -> void:
