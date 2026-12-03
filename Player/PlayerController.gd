@@ -4,7 +4,8 @@ extends MovementBody2D
 const CardEnum = preload("res://Cards/CardEnum.gd")
 
 @onready var commander : Commander = %Commander
-@onready var weapon : Weapon = $Weapon
+@onready var weapon : Weapon = $%Weapon
+@onready var dash : Dash = %Dash
 
 var horizontalDirection : float
 var verticalDirection : float
@@ -14,12 +15,13 @@ var HotkeyPlayer = {
 	"MoveDown": InputManager.createKeyEvent(KEY_S),
 	"MoveLeft": InputManager.createKeyEvent(KEY_A),
 	"MoveRight": InputManager.createKeyEvent(KEY_D),
+	"Dash": InputManager.createKeyEvent(KEY_SHIFT),
 	"Shoot": InputManager.createMouseEvent(MOUSE_BUTTON_LEFT),
 	"Reload": InputManager.createKeyEvent(KEY_R)
 }
 var CardSlotHotkey = {
-	"CastDASH" : InputManager.createKeyEvent(KEY_SHIFT),
 	"CastATTACK" : InputManager.createKeyEvent(KEY_SPACE),
+	"CastDEFENSE" : InputManager.createKeyEvent(KEY_Q),
 	"CastGEAR" : InputManager.createKeyEvent(KEY_F)
 }
 var NormalSlotHotkey = {
@@ -33,9 +35,9 @@ var NormalSlotHotkey = {
 }
 var StartingDeck : Dictionary[int, int] = {
 	CardCollection.getCardIdByName("Ida's Wind") : 3,
-	CardCollection.getCardIdByName("Wind Rises") : 3,
+	CardCollection.getCardIdByName("Wind Rises") : 1,
 	CardCollection.getCardIdByName("Blank Attack") : 3,
-	CardCollection.getCardIdByName("Blank Dash") : 3,
+	CardCollection.getCardIdByName("Blank Defense") : 3,
 	CardCollection.getCardIdByName("Blank Gear") : 3
 }
 
@@ -48,6 +50,9 @@ func _ready() -> void:
 			commander.getDirDash = getDirDash
 			commander.setWeapon(weapon)
 			weapon.holder = commander
+		if dash != null:
+			commander.setDash(dash)
+			dash.holder = commander
 		if commander.deck != null:
 			commander.fillDeck(StartingDeck)
 		if commander.hand != null:
@@ -72,6 +77,9 @@ func _process(_delta: float) -> void:
 		weapon.setDirCursor(getDirAttack())
 		if Input.is_action_pressed("Shoot"):
 			weapon.tryShoot()
+	if dash != null:
+		if Input.is_action_just_pressed("Dash"):
+			dash.dash()
 
 func _input(event: InputEvent) -> void:
 	for nameEvent : String in CardSlotHotkey:

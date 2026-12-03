@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://bm02wou48n2vd"]
+[gd_scene load_steps=23 format=3 uid="uid://bm02wou48n2vd"]
 
 [ext_resource type="Script" uid="uid://bnbcia1u5sxmg" path="res://Enemies/Boss.gd" id="1_o1tk4"]
 [ext_resource type="Script" uid="uid://c8yac8xqlpbwr" path="res://Utility/CustomType/HealthInfo.gd" id="2_1454h"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cs3gd7v8ubhmj" path="res://Utility/CustomNode/HpBar.tscn" id="5_esarq"]
 [ext_resource type="PackedScene" uid="uid://dculbgkisxgmq" path="res://Hand/Hand.tscn" id="6_2st7e"]
 [ext_resource type="PackedScene" uid="uid://ck5gdvd6jip1b" path="res://Deck/Deck.tscn" id="7_yjk0x"]
+[ext_resource type="Script" uid="uid://c1cxwqcqgyf2r" path="res://Utility/CustomNode/Visual.gd" id="11_sq17m"]
 
 [sub_resource type="Resource" id="Resource_sq17m"]
 resource_local_to_scene = true
@@ -56,7 +57,7 @@ border_width_right = 15
 border_width_bottom = 15
 border_color = Color(0, 0.0266666, 0.8, 1)
 
-[sub_resource type="Resource" id="Resource_ap5pj"]
+[sub_resource type="Resource" id="Resource_7bgs2"]
 resource_local_to_scene = true
 script = ExtResource("2_1454h")
 visibleHpBar = true
@@ -138,15 +139,12 @@ offset_left = 0.0
 offset_top = -28.0
 offset_right = 0.0
 offset_bottom = -28.0
-info = SubResource("Resource_ap5pj")
+info = SubResource("Resource_7bgs2")
 hpBar = NodePath("../BossHud/HpBarContainer")
 
 [node name="HpBar" parent="Health" index="0"]
 visible = false
 theme = SubResource("Theme_1454h")
-
-[node name="MainSprite" type="Sprite2D" parent="."]
-texture = ExtResource("3_esarq")
 
 [node name="HurtBox" parent="." node_paths=PackedStringArray("health") instance=ExtResource("4_1454h")]
 collision_layer = 256
@@ -162,6 +160,16 @@ offset_left = 120.0
 offset_top = 62.5
 offset_right = 173.125
 offset_bottom = 135.5
+
+[node name="Visual" type="Node2D" parent="." node_paths=PackedStringArray("movementBox", "hurtBox")]
+script = ExtResource("11_sq17m")
+movementBox = NodePath("../CollisionShape2D")
+hurtBox = NodePath("../HurtBox/CollisionShape2D")
+metadata/_custom_type_script = "uid://c1cxwqcqgyf2r"
+
+[node name="MainSprite" type="Sprite2D" parent="Visual"]
+unique_name_in_owner = true
+texture = ExtResource("3_esarq")
 
 [editable path="BossHud/HpBarContainer"]
 [editable path="BossHud/HandMargin"]

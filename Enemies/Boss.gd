@@ -5,7 +5,7 @@ extends MovementBody2D
 @export var player : PlayerController
 
 @onready var hurtBox : Hurtbox2D = $HurtBox
-@onready var mainSprite : Sprite2D = $MainSprite
+@onready var mainSprite : Sprite2D = %MainSprite
 
 var distanceToPlayer : float
 

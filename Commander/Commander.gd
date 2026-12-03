@@ -20,6 +20,7 @@ var deck : Deck
 var hand : Hand
 var graveyard : Graveyard
 var weapon : Weapon : set = setWeapon
+var dash : Dash : set = setDash
 
 var getDirDash : Callable
 var getDirAttack : Callable
@@ -96,6 +97,9 @@ func drawCard() -> void:
 
 func setWeapon(nWeapon: Weapon) -> void:
 	weapon = nWeapon
+
+func setDash(nDash: Dash) -> void:
+	dash = nDash
 
 func onEnergyChanged() -> void:
 	energyBar.value = commanderInfo.currentEnergy

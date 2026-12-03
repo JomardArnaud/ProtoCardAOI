@@ -9,7 +9,7 @@ enum CardZone {
 }
 
 enum CardType {
-	DASH,
 	ATTACK,
+	DEFENSE,
 	GEAR
 }

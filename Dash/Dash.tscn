@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmlq7wcybraep"]
+
+[ext_resource type="Script" uid="uid://bbyn5mupcj1c3" path="res://Dash/Dash.gd" id="1_6owdq"]
+
+[node name="Dash" type="Node2D"]
+script = ExtResource("1_6owdq")
+
+[node name="TimerDuration" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 6.126
+one_shot = true

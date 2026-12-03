@@ -3,12 +3,12 @@ extends MarginContainer
 
 const CardEnum = preload("res://Cards/CardEnum.gd")
 
-##TODO if player do not have a dash or attack card in slot, always have a tmpBlank card in it so he can always dash or attack
+##TODO if player do not have a DEFENSE or attack card in slot, always have a tmpBlank card in it so he can always DEFENSE or attack
 ## When the player draw, remplace this blank card by a true one is possible.
 ##if the player use a tmpBlank card tranform it to a true card and put it in the graveyard or just exile it not sure 
 
 @onready var slotsCard : Dictionary[int, MarginContainer] = {
-	CardEnum.CardType.DASH: %SlotDashContainer,
+	CardEnum.CardType.DEFENSE: %SlotDefenseContainer,
 	CardEnum.CardType.ATTACK: %SlotAttackContainer,
 	CardEnum.CardType.GEAR: %SlotGearContainer
 }
