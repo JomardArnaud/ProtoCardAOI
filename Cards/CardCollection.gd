@@ -36,8 +36,8 @@ var collection : Dictionary[int, CardInfo] = {
 	#6: CardInfo.new('Hanabi attack', 0, CardEnum.CardType.ATTACK, "AutoCast  |  "),
 	#7: CardInfo.new('Negation Will', 0, CardEnum.CardType.GEAR, "Counter") # (Counter All) # Counter = Cancel X all effect from the last X type of card(can be all type)resolved within a time limit of 0.5 sec
 	#8: CardInfo.new("Ezmo's tribute", 3, CardEnum.CardType.GEAR, "Instanciate a CopyProjectilTurret for 12 sec"
-	#9: CardInfo.new("Gnawing Wind", 3, CardEnmum.CardType.GEAR, "CasterWepond Gain WindDot for 8sec"
-
+	#9: CardInfo.new("Gnawing Wind", 3, CardEmum.CardType.GEAR, "CasterWepond Gain WindDot for 8sec"
+	#10: CardInfo.new("Spore Slug", 2, CardEnum.CardType.ATTACK, "OnHit: proliferate WindDot"
 func _init() -> void:
 	fillCollection()
 
