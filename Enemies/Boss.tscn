@@ -18,6 +18,8 @@ script = ExtResource("3_ap5pj")
 fireRate = 0.2
 speedBullet = 3000.0
 sizeBullet = 30.0
+damageBullet = 5.0
+reach = 3000.0
 sizeMagazine = 8.0
 leftInMagazine = null
 speedReload = 0.1
@@ -26,7 +28,7 @@ metadata/_custom_type_script = "uid://bykif5peqeubt"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o1tk4"]
 resource_local_to_scene = true
-radius = 35.0143
+radius = 34.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2st7e"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -62,8 +64,8 @@ border_color = Color(0, 0.0266666, 0.8, 1)
 resource_local_to_scene = true
 script = ExtResource("2_1454h")
 visibleHpBar = true
-maxHealth = 100.0
-health = 0.0
+maxHealth = 1000.0
+health = 1000.0
 metadata/_custom_type_script = "uid://c8yac8xqlpbwr"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t78b6"]
@@ -90,7 +92,7 @@ ProgressBar/styles/fill = SubResource("StyleBoxFlat_u5lg5")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_esarq"]
 resource_local_to_scene = true
-radius = 11.0454
+radius = 36.0555
 
 [node name="Boss" type="CharacterBody2D"]
 collision_layer = 128
@@ -102,6 +104,7 @@ metadata/_custom_type_script = "uid://xdbpkt3g5c08"
 info = SubResource("Resource_sq17m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 shape = SubResource("CircleShape2D_o1tk4")
 
 [node name="BossHud" type="CanvasLayer" parent="."]
@@ -149,6 +152,7 @@ visible = false
 theme = SubResource("Theme_1454h")
 
 [node name="HurtBox" parent="." node_paths=PackedStringArray("health") instance=ExtResource("4_1454h")]
+visible = false
 collision_layer = 256
 collision_mask = 12
 health = NodePath("../Health")

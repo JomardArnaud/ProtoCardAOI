@@ -47,9 +47,16 @@ func shootBullet() -> void:
 	var bullet := BacisProjectileScene.instantiate()
 	bullet.hasHitHurtBox.connect(onHitHurtBox)
 	bullet.dir = cursor.dir
-	bullet.setSpeed(info.speedBullet)
+	bullet.setInfoProjectile({
+		"speed" : info.speedBullet,
+		"size" : info.sizeBullet,
+		"damage" : 5,
+		"maxReach" : 3000
+	})
 	bullet.global_position = cursor.global_position
 	holder.add_child(bullet)
+	bullet.setCollisionLayer(holder.layerHitbox)
+	bullet.setCollisionMask(holder.maskHitbox)
 	timerFireRate.start()
 
 func onHitHurtBox() -> void:

@@ -8,6 +8,7 @@ var defaultParam = {
 	"speed": 2000,
 	"damage" : 10,
 	"radius" : 30,
+	"maxReach" : 3000.0,
 	"projectileName": "BasicProjectile"
 }
 
@@ -18,11 +19,15 @@ func resolve() -> void:
 	var bullet : BasicProjectile = projectileScene.instantiate()
 	var cursor : Cursor = caster.weapon.cursor
 	bullet.dir = cursor.dir
-	bullet.speed = defaultParam.speed
-	bullet.damage = defaultParam.damage
-	bullet.radius = defaultParam.radius
 	bullet.position = cursor.global_position
+	bullet.setInfoProjectile({
+		"speed": defaultParam.speed,
+		"damage": defaultParam.damage,
+		"radius": defaultParam.radius
+		})
 	caster.add_child(bullet)
+	bullet.setCollisionLayer(caster.layerHitbox)
+	bullet.setCollisionMask(caster.maskHitbox)
 	skillShot.emit()
 	
 func setupParam(nParam: Dictionary) -> void:

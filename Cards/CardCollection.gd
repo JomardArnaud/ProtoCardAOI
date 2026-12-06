@@ -25,6 +25,7 @@ var collection : Dictionary[int, CardInfo] = {
 #CardInfo.new("Ida's Wind", 0, CardEnum.CardType.ATTACK, [skillShot(10, 300), posio(5)])
 	0: CardInfo.new(listNameCard[0], 0, CardEnum.CardType.ATTACK, {0: CardAbilityInfo.new("SkillShot", {"damage": 10, "speed": 2000, "projectileName": "BasicProjectile"})}),
 	1: CardInfo.new(listNameCard[1], 1, CardEnum.CardType.DEFENSE, {0: CardAbilityInfo.new("Blank")}),
+		#Double weapon fireRate, bulletSpeed and make WindDot tickRate faster 
 		#CardAbilityInfo.new("DEFENSE", {"duration": 0.12, "power" : 3500})}),
 	2: CardInfo.new(listNameCard[2], 1, CardEnum.CardType.ATTACK, {0: CardAbilityInfo.new("Blank")}),
 	3: CardInfo.new(listNameCard[3], 1, CardEnum.CardType.DEFENSE, {0: CardAbilityInfo.new("Blank")}),
@@ -34,10 +35,14 @@ var collection : Dictionary[int, CardInfo] = {
 	###TODO implemente keyword and X() synthax, AutoCast X _ (Card with AutoCast can't be send to SlotHand,   
 	#5: CardInfo.new('IchiNoKata attack', 1, CardEnum.CardType.ATTACK, "FreeCost DEFENSE | DEFENSEShot X(DEFENSEVelocity)"),
 	#6: CardInfo.new('Hanabi attack', 0, CardEnum.CardType.ATTACK, "AutoCast  |  "),
-	#7: CardInfo.new('Negation Will', 0, CardEnum.CardType.GEAR, "Counter") # (Counter All) # Counter = Cancel X all effect from the last X type of card(can be all type)resolved within a time limit of 0.5 sec
+	#7: CardInfo.new('Negation Will', 0, CardEnum.CardType.GEAR, "Negate Rectangle") # (Counter All) # Counter = Cancel X all effect from the last X type of card(can be all type)resolved within a time limit of 0.5 sec
 	#8: CardInfo.new("Ezmo's tribute", 3, CardEnum.CardType.GEAR, "Instanciate a CopyProjectilTurret for 12 sec"
-	#9: CardInfo.new("Gnawing Wind", 3, CardEmum.CardType.GEAR, "CasterWepond Gain WindDot for 8sec"
-	#10: CardInfo.new("Spore Slug", 2, CardEnum.CardType.ATTACK, "OnHit: proliferate WindDot"
+	#9: CardInfo.new("Gnawing Wind", 3, CardEmum.CardType.GEAR, "GearUp WindDot 8sec"
+	#10: CardInfo.new("Spore Slug", 2, CardEnum.CardType.ATTACK, "Projectile OnHit: proliferate WindDot"
+	#11: CardInfo.new("Call from the north", 1, CardEnum.CardType.DEFENSE, "Projectile Circle OnHit: Link, gain X shild per 0.5 for 5 sec, 10X nb windDot on the linked target"
+	## AOE short 
+	#12: CardInfo.new("Windwill", 2, CardEnum.CardType.ATTACK, "Projectile AOE
+
 func _init() -> void:
 	fillCollection()
 

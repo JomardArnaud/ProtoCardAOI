@@ -10,6 +10,11 @@ const CardNode = preload("res://Cards/Card.tscn")
 @export var cardHud : CardHudContainer
 @export var showHUD : bool = true
 
+@export_category("Hitbox")
+#Layer and Mask id magic number
+@export_flags_2d_physics var layerHitbox : int = 1 << (4 - 1)
+@export_flags_2d_physics var maskHitbox : int = 1 << (1 - 1) | 1 << (6 - 1) | 1 << (9 - 1)
+
 ##HUD part
 @onready var HUD : MarginContainer = $HUD
 @onready var energyBar : ProgressBar = $HUD/EnergyBar
