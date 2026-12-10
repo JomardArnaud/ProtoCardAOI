@@ -30,7 +30,7 @@ metadata/_custom_type_script = "uid://f4g6hykn034d"
 resource_local_to_scene = true
 radius = 3.16228
 
-[sub_resource type="Resource" id="Resource_5wa8t"]
+[sub_resource type="Resource" id="Resource_3mea3"]
 resource_local_to_scene = true
 script = ExtResource("4_v0k0e")
 fireRate = 0.2
@@ -40,11 +40,11 @@ damageBullet = 5.0
 reach = 3000.0
 sizeMagazine = 8.0
 leftInMagazine = null
-speedReload = 0.1
+speedReload = 2.0
 energyPerHit = 0.5
 metadata/_custom_type_script = "uid://bykif5peqeubt"
 
-[sub_resource type="Resource" id="Resource_3mea3"]
+[sub_resource type="Resource" id="Resource_7v5gs"]
 resource_local_to_scene = true
 script = ExtResource("7_le41p")
 visibleHpBar = true
@@ -52,12 +52,11 @@ maxHealth = 100.0
 health = 80.0
 metadata/_custom_type_script = "uid://c8yac8xqlpbwr"
 
-[sub_resource type="Resource" id="Resource_7v5gs"]
+[sub_resource type="Resource" id="Resource_8sa4y"]
 resource_local_to_scene = true
 script = ExtResource("8_q3f8m")
 nbCardStartingHand = 6
 handSizeLimit = 6
-counter = Array[int]([])
 maxEnergy = 3.0
 currentEnergy = 2.0
 energyRegen = 0.5
@@ -177,7 +176,7 @@ metadata/_custom_type_script = "uid://c1cxwqcqgyf2r"
 [node name="Weapon" parent="Visual" instance=ExtResource("5_q3f8m")]
 unique_name_in_owner = true
 z_index = 0
-info = SubResource("Resource_5wa8t")
+info = SubResource("Resource_3mea3")
 
 [node name="Sprite2D" type="Sprite2D" parent="Visual"]
 texture = ExtResource("4_le41p")
@@ -188,13 +187,13 @@ offset_top = -12.6
 offset_right = 84.0
 offset_bottom = 6.4
 scale = Vector2(0.2, 0.2)
-info = SubResource("Resource_3mea3")
+info = SubResource("Resource_7v5gs")
 
 [node name="Commander" parent="Visual" node_paths=PackedStringArray("body", "cardHud") instance=ExtResource("7_owyu7")]
 unique_name_in_owner = true
 position = Vector2(-13.8, -9)
 scale = Vector2(0.14, 0.14)
-commanderInfo = SubResource("Resource_7v5gs")
+commanderInfo = SubResource("Resource_8sa4y")
 body = NodePath("../..")
 cardHud = NodePath("../../HUD/CardContainer")
 

@@ -17,11 +17,10 @@ var holder : Commander
 
 var hpBar : ProgressBar
 
-
 func _ready() -> void:
 	if info != null:
 		info.leftInMagazine = info.sizeMagazine
-		timerFireRate.wait_time = info.fireRate
+		timerFireRate.cd = (info.fireRate + info.fireRateAdd) * info.fireRateMult
 		timerReload.wait_time = info.speedReload
 		if !timerReload.timeout.is_connected(reload):
 			timerReload.timeout.connect(reload)
@@ -30,7 +29,7 @@ func setDirCursor(nDir: Vector2) -> void:
 	cursor.setDir(nDir)
 
 func tryShoot() -> bool:
-	if (timerFireRate.time_left == 0 && info.leftInMagazine > 0):
+	if (timerFireRate.elapsed == 0 && info.leftInMagazine > 0):
 		shootBullet()
 		return true
 	return false
@@ -49,7 +48,7 @@ func shootBullet() -> void:
 	bullet.dir = cursor.dir
 	bullet.setInfoProjectile({
 		"speed" : info.speedBullet,
-		"size" : info.sizeBullet,
+		"radius" : info.sizeBullet,
 		"damage" : 5,
 		"maxReach" : 3000
 	})

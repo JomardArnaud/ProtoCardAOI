@@ -4,6 +4,8 @@ const WeaponEnum = preload("res://Weapon/WeaponEnum.gd")
 
 @export_category("Stat weapon")
 @export var fireRate : float = 0.2
+var fireRateMult = 1
+var fireRateAdd = 0
 @export var speedBullet : float = 3000
 @export var sizeBullet : float = 30
 @export var damageBullet : float = 5

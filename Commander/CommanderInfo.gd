@@ -4,13 +4,11 @@ extends Resource
 signal energyChanged
 signal maxEnergyChanged
 
-const Counter = preload("res://Cards/Counters/Counter.gd") 
-
 # CARD PART
 ## the next card which is drawn is the lastId
 @export var nbCardStartingHand : int = 6
 @export var handSizeLimit : int = 6
-@export var counter : Array[Counter.idCounter]
+#@export var counter : Array[Counter.idCounter]
 
 @export var maxEnergy : float = 3
 @export var currentEnergy : float = 2

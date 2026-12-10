@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://bfxyiv3p7jta5"]
+[gd_scene load_steps=24 format=3 uid="uid://bfxyiv3p7jta5"]
 
 [ext_resource type="Texture2D" uid="uid://cdyyy32q3ypix" path="res://Assets/ArenaSprite.png" id="1_hpm4a"]
 [ext_resource type="Script" uid="uid://5j4hdbin2nn7" path="res://Utility/CustomNode/Block2D.gd" id="2_cldrv"]
@@ -17,7 +17,7 @@ radius = 4.0
 resource_local_to_scene = true
 radius = 3.16228
 
-[sub_resource type="Resource" id="Resource_5wa8t"]
+[sub_resource type="Resource" id="Resource_3mea3"]
 resource_local_to_scene = true
 script = ExtResource("4_vsrr0")
 fireRate = 0.2
@@ -27,7 +27,7 @@ damageBullet = 5.0
 reach = 3000.0
 sizeMagazine = 8.0
 leftInMagazine = null
-speedReload = 0.1
+speedReload = 2.0
 energyPerHit = 0.5
 metadata/_custom_type_script = "uid://bykif5peqeubt"
 
@@ -44,7 +44,6 @@ resource_local_to_scene = true
 script = ExtResource("7_dq8g8")
 nbCardStartingHand = 6
 handSizeLimit = 6
-counter = Array[int]([])
 maxEnergy = 3.0
 currentEnergy = 2.0
 energyRegen = 0.5
@@ -89,6 +88,14 @@ border_color = Color(0.8, 0.8, 0.8, 0)
 resource_local_to_scene = true
 ProgressBar/styles/background = SubResource("StyleBoxFlat_2st7e")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_yjk0x")
+
+[sub_resource type="Resource" id="Resource_bwtym"]
+resource_local_to_scene = true
+script = ExtResource("6_1cgr8")
+visibleHpBar = true
+maxHealth = 1000.0
+health = 1000.0
+metadata/_custom_type_script = "uid://c8yac8xqlpbwr"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t78b6"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -210,7 +217,7 @@ shape = SubResource("CircleShape2D_hpm4a")
 scale = Vector2(10, 10)
 
 [node name="Weapon" parent="Player/Visual" index="0"]
-info = SubResource("Resource_5wa8t")
+info = SubResource("Resource_3mea3")
 
 [node name="Health" parent="Player/Visual" index="2"]
 info = SubResource("Resource_nvr14")
@@ -247,6 +254,9 @@ offset_left = -241.0
 offset_top = -457.0
 offset_right = 231.0
 offset_bottom = -235.0
+
+[node name="Health" parent="Boss" index="3"]
+info = SubResource("Resource_bwtym")
 
 [node name="HpBar" parent="Boss/Health" index="0"]
 theme = SubResource("Theme_55aqt")

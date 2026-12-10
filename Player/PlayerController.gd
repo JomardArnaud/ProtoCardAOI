@@ -34,8 +34,8 @@ var NormalSlotHotkey = {
 	"CastSlot6": InputManager.createKeyEvent(KEY_5)
 }
 var StartingDeck : Dictionary[int, int] = {
-	CardCollection.getCardIdByName("Ida's Wind") : 9,
-	CardCollection.getCardIdByName("Wind Rises") : 0,
+	CardCollection.getCardIdByName("Ida's Wind") : 3,
+	CardCollection.getCardIdByName("Wind Rises") : 3,
 	CardCollection.getCardIdByName("Blank Attack") : 3,
 	CardCollection.getCardIdByName("Blank Defense") : 0,
 	CardCollection.getCardIdByName("Blank Gear") : 0
@@ -91,7 +91,9 @@ func _input(event: InputEvent) -> void:
 	## TODO remove it for release
 	if Input.is_action_just_pressed("ExitGame"):
 		get_tree().quit()
-
+	#if Input.is_action_just_pressed("PauseGame"):
+		#get_tree().paused = !get_tree().paused
+		
 func setupHotkey() -> void:
 	var handHotkeyArray: Array[String] = []
 	for slotName in NormalSlotHotkey:

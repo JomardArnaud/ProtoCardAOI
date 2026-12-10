@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c60furdp8kg51"]
+
+[ext_resource type="Script" uid="uid://d7fq8kgwxb4h" path="res://Utility/CustomNode/DynamicTimer.gd" id="1_gf1eu"]
+
+[node name="DynamicTimer" type="Node2D"]
+script = ExtResource("1_gf1eu")
