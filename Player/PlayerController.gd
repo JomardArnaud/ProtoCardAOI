@@ -34,9 +34,9 @@ var NormalSlotHotkey = {
 	"CastSlot6": InputManager.createKeyEvent(KEY_5)
 }
 var StartingDeck : Dictionary[int, int] = {
-	CardCollection.getCardIdByName("Ida's Wind") : 3,
+	CardCollection.getCardIdByName("Ida's Wind") : 6,
 	CardCollection.getCardIdByName("Wind Rises") : 3,
-	CardCollection.getCardIdByName("Blank Attack") : 3,
+	CardCollection.getCardIdByName("Blank Attack") : 0,
 	CardCollection.getCardIdByName("Blank Defense") : 0,
 	CardCollection.getCardIdByName("Blank Gear") : 0
 }

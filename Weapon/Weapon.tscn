@@ -1,15 +1,24 @@
-[gd_scene load_steps=6 format=3 uid="uid://d4ffh65mxnhar"]
+[gd_scene load_steps=8 format=3 uid="uid://d4ffh65mxnhar"]
 
 [ext_resource type="Script" uid="uid://c1s2odagh5qot" path="res://Weapon/Weapon.gd" id="1_fwiay"]
 [ext_resource type="Script" uid="uid://bykif5peqeubt" path="res://Weapon/WeaponInfo.gd" id="2_370bg"]
+[ext_resource type="Script" uid="uid://cnbuwtodhnpyj" path="res://Utility/CustomType/BaseStat.gd" id="2_w6su7"]
 [ext_resource type="Script" uid="uid://cgdc40mbyvcgy" path="res://Weapon/Cursor.gd" id="3_l4m4n"]
 [ext_resource type="Script" uid="uid://d7fq8kgwxb4h" path="res://Utility/CustomNode/DynamicTimer.gd" id="3_ryjax"]
+
+[sub_resource type="Resource" id="Resource_w6su7"]
+script = ExtResource("2_w6su7")
+base = 0.2
+add = 0.0
+mult = 1.0
+minValue = 0.001
+invertMult = true
+metadata/_custom_type_script = "uid://cnbuwtodhnpyj"
 
 [sub_resource type="Resource" id="Resource_l4m4n"]
 resource_local_to_scene = true
 script = ExtResource("2_370bg")
-fireRate = 0.2
-speedBullet = 3000.0
+fireRate = SubResource("Resource_w6su7")
 sizeBullet = 30.0
 damageBullet = 5.0
 reach = 3000.0

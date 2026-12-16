@@ -1,7 +1,7 @@
-class_name CounterNode
+class_name Counter
 extends Node
 
-var target : Commander
+var caster : Commander
 var param : Dictionary
 
 func putCounter() -> void:

@@ -21,9 +21,12 @@ func createAbility(infoAbility : CardAbilityInfo) -> CardAbilityNode:
 	return infoAbility.createNode()
 
 var collection : Dictionary[int, CardInfo] = {
-	0: CardInfo.new(listNameCard[0], 0, CardEnum.CardType.ATTACK, {0: CardAbilityInfo.new("SkillShot", {"damage": 10, "speed": 2000, "projectileName": "BasicProjectile"})}),
+	0: CardInfo.new(listNameCard[0], 0, CardEnum.CardType.ATTACK, 
+		{0: CardAbilityInfo.new("SkillShot", {"damage": 10, "speed": 2000, "projectileName": "BasicProjectile"}), 
+		 1: CardAbilityInfo.new("PutCounter", {"counterName": "CWind"})
+		}),
 	1: CardInfo.new(listNameCard[1], 1, CardEnum.CardType.DEFENSE, {0: CardAbilityInfo.new("Dash", {"duration": 0.12, "power" : 3500})}),
-	2: CardInfo.new(listNameCard[2], 1, CardEnum.CardType.ATTACK, {0: CardAbilityInfo.new("Blank")}),
+	2: CardInfo.new(listNameCard[2], 1, CardEnum.CardType.ATTACK, {0: CardAbilityInfo.new("SkillShot", {"damage": 100, "speed": 2000, "projectileName": "BasicProjectile"})}),
 	3: CardInfo.new(listNameCard[3], 1, CardEnum.CardType.DEFENSE, {0: CardAbilityInfo.new("Blank")}),
 	4: CardInfo.new(listNameCard[4], 1, CardEnum.CardType.GEAR, {0: CardAbilityInfo.new("Blank")}),
 } : get = getCollection
@@ -41,8 +44,15 @@ var collection : Dictionary[int, CardInfo] = {
 	#13: CardInfo.new("Trial of the Weak", 4, CardEnum.ATTACK, "Projectile Fragementation(4, north,south, east, west) Homing 
 	##SelfProjectile, projectile who dont have speed or direction and his center is the center of the caster
 	#14: CardInfo.new("Gale Waltz", 3, CardEnum.ATTACK, "SelfProjectile Circle -> DoubleDash SelfStun 1 Explosion Circle
-	#15: CardInfo.new("Overload Storm, 2, CardEnum.GEAR, "For 3sec Buff Mult 2 energy gain, All 1 overEnergy gain 1 counter CWind")
-	#16: CardInfo.new("Flowing Mind, CardEnum.GEAR, Weapon Buff Mult 1.5 fireRate, bulletSpeed, WindDot tickRate faster, Gain BulletHoming
+	#15: CardInfo.new("Overload Storm", 2, CardEnum.GEAR, "For 3sec Buff Mult 2 energy gain, All 1 overEnergy gain 1 counter CWind")
+	#16: CardInfo.new("Flowing Mind", 2, CardEnum.GEAR, Weapon Buff Mult 1.5 fireRate, bulletSpeed, WindDot tickRate faster, Gain BulletHoming
+	#17: CardInfo.new("Wind Eye", 2, CardEnum.ATTACK, SelfProjectile AOE Circle Tick 0,3 OnHit put WindDot on target)  
+	#18: CardInfo.new("Tempest Arrow, 1, CardEnum.DEFENCE, AreaCheck Circle OnHit Dash Duration 0.3 4000
+	#19: CardInfo.new("4 path for the weak", Instantiate 4 CircleArea with health bar , if the 4 circleArea didn't get destroyed by the end of the 10 sec timer caster gain X (nb left circle) buff (speed, bulletDamage, bulletSpeed)
+	#20: CardInfo.new("Swarming Wind", 1 "Proliferate Buff, Skillshot square OnHit Proliferate Target Debuff"
+	#21: CardInfo.new("2 4 1", 1, CardEnum.GEAR, "Duplicate next card caster play") in case of intansciate put the rest in queue using left click to place 
+	#22: CardInfo.new("Coast to Cost", 1, CardEnum.GEAR, "SkillShot Onhit if target.WindDot > 5 reduce all card hand by 1" 
+	#23: CardInfo.new("Blaster Cannon", 4, CardEnum.GEAR, "Permanant Weapon Gain Trigger Each time Weapon's holder cast a attack next bullet Gain WindDot")
 	
 	
 func _init() -> void:

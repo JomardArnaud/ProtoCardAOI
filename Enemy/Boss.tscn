@@ -1,6 +1,6 @@
 [gd_scene load_steps=23 format=3 uid="uid://bm02wou48n2vd"]
 
-[ext_resource type="Script" uid="uid://bnbcia1u5sxmg" path="res://Enemies/Boss.gd" id="1_o1tk4"]
+[ext_resource type="Script" uid="uid://bnbcia1u5sxmg" path="res://Enemy/Boss.gd" id="1_o1tk4"]
 [ext_resource type="Script" uid="uid://c8yac8xqlpbwr" path="res://Utility/CustomType/HealthInfo.gd" id="2_1454h"]
 [ext_resource type="PackedScene" uid="uid://d4ffh65mxnhar" path="res://Weapon/Weapon.tscn" id="2_c384x"]
 [ext_resource type="PackedScene" uid="uid://ca0b1qo2v7edf" path="res://Utility/CustomNode/Health.tscn" id="2_esarq"]
@@ -15,8 +15,6 @@
 [sub_resource type="Resource" id="Resource_sq17m"]
 resource_local_to_scene = true
 script = ExtResource("3_ap5pj")
-fireRate = 0.2
-speedBullet = 3000.0
 sizeBullet = 30.0
 damageBullet = 5.0
 reach = 3000.0
@@ -60,7 +58,7 @@ border_width_right = 15
 border_width_bottom = 15
 border_color = Color(0, 0.0266666, 0.8, 1)
 
-[sub_resource type="Resource" id="Resource_7bgs2"]
+[sub_resource type="Resource" id="Resource_ghqdk"]
 resource_local_to_scene = true
 script = ExtResource("2_1454h")
 visibleHpBar = true
@@ -144,7 +142,7 @@ offset_left = 0.0
 offset_top = -28.0
 offset_right = 0.0
 offset_bottom = -28.0
-info = SubResource("Resource_7bgs2")
+info = SubResource("Resource_ghqdk")
 hpBar = NodePath("../BossHud/HpBarContainer")
 
 [node name="HpBar" parent="Health" index="0"]

@@ -40,3 +40,6 @@ func setMaxHealth(nMaxHealth: float) -> void:
 	
 func getMaxHealth() -> float:
 	return maxHealth
+
+func _init() -> void:
+	resource_local_to_scene = true

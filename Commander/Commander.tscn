@@ -1,16 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://dsdq572poq71l"]
+[gd_scene load_steps=7 format=3 uid="uid://dsdq572poq71l"]
 
 [ext_resource type="Script" uid="uid://cjnywahwqaso1" path="res://Commander/Commander.gd" id="1_bg122"]
-[ext_resource type="Script" uid="uid://cqbsyfsqhulfn" path="res://Commander/CommanderInfo.gd" id="3_14x6c"]
+[ext_resource type="Resource" uid="uid://dtvnqs4vi7akg" path="res://Cards/CustomeTres/BasicStatCommander.tres" id="2_hiwjk"]
 [ext_resource type="Theme" uid="uid://kbsu4ruo3khm" path="res://MainTheme.tres" id="3_hiwjk"]
-
-[sub_resource type="Resource" id="Resource_ahofe"]
-script = ExtResource("3_14x6c")
-nbCardStartingHand = 8
-handSizeLimit = 8
-maxEnergy = 3.0
-currentEnergy = 2.0
-energyRegen = 0.5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cy4c"]
 bg_color = Color(0.8, 0.8, 0.8, 0.152941)
@@ -36,7 +28,7 @@ ProgressBar/styles/fill = SubResource("StyleBoxFlat_hiwjk")
 
 [node name="Commander" type="Node2D"]
 script = ExtResource("1_bg122")
-commanderInfo = SubResource("Resource_ahofe")
+commanderInfo = ExtResource("2_hiwjk")
 
 [node name="HUD" type="MarginContainer" parent="."]
 offset_right = 200.0

@@ -1,8 +1,12 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dtvnqs4vi7akg"]
+[gd_resource type="Resource" script_class="CommanderInfo" load_steps=2 format=3 uid="uid://dtvnqs4vi7akg"]
 
 [ext_resource type="Script" uid="uid://cqbsyfsqhulfn" path="res://Commander/CommanderInfo.gd" id="1_6x180"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_6x180")
-limitHand = 6
-counter = Array[int]([])
+nbCardStartingHand = 6
+handSizeLimit = 6
+maxEnergy = 3.0
+currentEnergy = 2.0
+energyRegen = 0.2

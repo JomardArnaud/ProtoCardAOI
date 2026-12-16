@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://c77laabcl5lgd"]
+
+[node name="Counter" type="Node2D"]

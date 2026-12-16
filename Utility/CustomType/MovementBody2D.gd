@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 ## ratio stand 1point in speed X5 accel X6
 @export var speed : float = 1000 : set = setSpeed, get = getSpeed
+var speedMul : float = 1
+var speedAdd : float = 0
 @export var acceleration : float = 5000 : set = setAcceleration, get = getAcceleration
 @export var deceleration : float = 6000
 @export var uTurnAccel : float = 4
@@ -41,7 +43,8 @@ func updateEnergy(delta: float):
 		elif turningAngle < 0.85 :
 			tmpAccel *= steeringAccel
 		var finaLAccel = tmpAccel * (1 - inertia)
-		setEnergy(energy.move_toward(dir * speed, finaLAccel * delta))
+		var finalSpeed = speed * speedMul + speedAdd
+		setEnergy(energy.move_toward(dir * finalSpeed, finaLAccel * delta))
 
 func lockDir(nLock: bool) -> MovementBody2D:
 	dirLock = nLock

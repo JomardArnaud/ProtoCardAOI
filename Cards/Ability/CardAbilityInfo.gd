@@ -3,9 +3,9 @@ extends Resource
 
 const PATH_ABILITY = "res://Cards/Ability/"
 
-@export var abilityName: String 
-@export var abiltyScript : GDScript
-@export var param : Dictionary
+var abilityName: String 
+var abilityScript : GDScript
+var param : Dictionary
 
 func _init(nName: String = "", nParam: Dictionary = {}) -> void:
 	if nName == "":
@@ -14,15 +14,15 @@ func _init(nName: String = "", nParam: Dictionary = {}) -> void:
 	abilityName = nName
 	var pathAbility = PATH_ABILITY + abilityName + ".gd"
 	if ResourceLoader.exists(pathAbility):
-		abiltyScript = load(pathAbility)
+		abilityScript = load(pathAbility)
 	else:
 		push_error("Ability not found, path :" + pathAbility + "don't exist")
 	param = nParam
 
 func createNode() -> CardAbilityNode:
-	if abiltyScript == null:
+	if abilityScript == null:
 		push_error("No script loaded for ability: " + abilityName)
 		return CardAbilityNode.new()
-	var nAbility : CardAbilityNode = abiltyScript.new()
+	var nAbility : CardAbilityNode = abilityScript.new()
 	nAbility.setupParam(param)
 	return nAbility

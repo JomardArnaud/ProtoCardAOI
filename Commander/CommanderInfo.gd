@@ -26,3 +26,6 @@ func useEnergy(costEnergy: float) -> void:
 func setMaxEnergy(nMaxEnergy: float) -> void:
 	maxEnergy = nMaxEnergy
 	maxEnergyChanged.emit()
+	
+func _init() -> void:
+	resource_local_to_scene = true

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="WeaponInfo" load_steps=5 format=3 uid="uid://watrj2baqqoe"]
+
+[ext_resource type="Script" uid="uid://bykif5peqeubt" path="res://Weapon/WeaponInfo.gd" id="1_2bumn"]
+[ext_resource type="Script" uid="uid://cnbuwtodhnpyj" path="res://Utility/CustomType/BaseStat.gd" id="1_xfieq"]
+
+[sub_resource type="Resource" id="Resource_fme2d"]
+resource_local_to_scene = true
+script = ExtResource("1_xfieq")
+base = 0.2
+add = 0.0
+mult = 1.0
+minValue = 0.001
+invertMult = true
+metadata/_custom_type_script = "uid://cnbuwtodhnpyj"
+
+[sub_resource type="Resource" id="Resource_xfieq"]
+resource_local_to_scene = true
+script = ExtResource("1_xfieq")
+base = 3000.0
+add = 0.0
+mult = 1.0
+minValue = 0.001
+invertMult = false
+metadata/_custom_type_script = "uid://cnbuwtodhnpyj"
+
+[resource]
+script = ExtResource("1_2bumn")
+fireRate = SubResource("Resource_fme2d")
+speedBullet = SubResource("Resource_xfieq")
+sizeBullet = 30.0
+damageBullet = 5.0
+reach = 3000.0
+sizeMagazine = 8.0
+leftInMagazine = null
+speedReload = 0.1
+energyPerHit = 0.5
+metadata/_custom_type_script = "uid://bykif5peqeubt"
