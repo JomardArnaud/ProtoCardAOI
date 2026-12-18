@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://bykif5peqeubt" path="res://Weapon/WeaponInfo.gd" id="4_vsrr0"]
 [ext_resource type="Script" uid="uid://c8yac8xqlpbwr" path="res://Utility/CustomType/HealthInfo.gd" id="6_1cgr8"]
 [ext_resource type="Script" uid="uid://cqbsyfsqhulfn" path="res://Commander/CommanderInfo.gd" id="7_dq8g8"]
-[ext_resource type="Script" uid="uid://cuakmtonwohuw" path="res://Player/PlayerCamera.gd" id="8_dcntu"]
+[ext_resource type="Script" uid="uid://c064551b5q8c2" path="res://Player/CameraGamepad.gd" id="7_hpm4a"]
 [ext_resource type="PackedScene" uid="uid://bm02wou48n2vd" path="res://Enemy/Boss.tscn" id="9_cmlyu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bwtym"]
@@ -211,10 +211,14 @@ info = SubResource("Resource_nvr14")
 commanderInfo = SubResource("Resource_af80e")
 maskHitbox = 293
 
-[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("focusEntity")]
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("entityA", "entityB")]
 zoom = Vector2(0.5, 0.5)
-script = ExtResource("8_dcntu")
-focusEntity = NodePath("../Player")
+script = ExtResource("7_hpm4a")
+entityA = NodePath("../Player")
+entityB = NodePath("../Boss")
+minZoom = 0.45
+maxZoom = 0.7
+arenaBounds = Rect2(-2700, -2700, 5000, 5000)
 
 [node name="Boss" parent="." node_paths=PackedStringArray("player") instance=ExtResource("9_cmlyu")]
 position = Vector2(-928, -43)

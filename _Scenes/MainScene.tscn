@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=3 uid="uid://d00sk2e54o4tg"]
 
-[ext_resource type="Script" uid="uid://cuakmtonwohuw" path="res://Player/PlayerCamera.gd" id="2_q68mp"]
+[ext_resource type="Script" uid="uid://cuakmtonwohuw" path="res://Player/PlayerCameraMouse.gd" id="2_q68mp"]
 [ext_resource type="PackedScene" uid="uid://b7kj234fqvhlm" path="res://Utility/CustomNode/Block2D.tscn" id="3_f140w"]
 [ext_resource type="PackedScene" uid="uid://vbwrldk3i16e" path="res://Enemy/Scarecrow.tscn" id="4_0iob3"]
 [ext_resource type="Script" uid="uid://5j4hdbin2nn7" path="res://Utility/CustomNode/Block2D.gd" id="5_4b75m"]
