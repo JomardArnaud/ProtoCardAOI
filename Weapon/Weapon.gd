@@ -53,10 +53,10 @@ func shootBullet() -> void:
 		"damage" : 5,
 		"maxReach" : 3000
 	})
-	bullet.global_position = cursor.global_position
 	holder.add_child(bullet)
 	bullet.setCollisionLayer(holder.layerHitbox)
 	bullet.setCollisionMask(holder.maskHitbox)
+	bullet.global_position = cursor.global_position
 	timerFireRate.start()
 
 func onHitHurtBox() -> void:

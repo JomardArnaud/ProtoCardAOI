@@ -209,7 +209,8 @@ info = SubResource("Resource_nvr14")
 
 [node name="Commander" parent="Player/Visual" index="3"]
 commanderInfo = SubResource("Resource_af80e")
-maskHitbox = 293
+layerHitbox = 8
+maskHitbox = 289
 
 [node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("entityA", "entityB")]
 zoom = Vector2(0.5, 0.5)
